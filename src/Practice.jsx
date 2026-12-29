@@ -25,7 +25,7 @@ function Road({done,total}){
 }
 function Stamp({children}){return <span className="practice-stamp">{children}</span>}
 export function Practice({profile,data,refresh}){
-  const [screen,setScreen]=useState('start'),[grade,setGrade]=useState('Tất cả'),[topic,setTopic]=useState('Tất cả'),[level,setLevel]=useState('Tất cả'),[notebook,setNotebook]=useState(false);
+  const [screen,setScreen]=useState('start'),[topic,setTopic]=useState('Tất cả'),[level,setLevel]=useState('Tất cả'),[notebook,setNotebook]=useState(false);
   const [session,setSession]=useState([]),[index,setIndex]=useState(0),[answer,setAnswer]=useState(null),[picked,setPicked]=useState(null),[matches,setMatches]=useState({});
   const [tries,setTries]=useState(0),[outcome,setOutcome]=useState(''),[results,setResults]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[station,setStation]=useState(undefined);
   const localData=withLocalPractice(data);
@@ -33,7 +33,7 @@ export function Practice({profile,data,refresh}){
   const wrongIds=new Set(attempts.filter(a=>!a.correct).map(a=>a.question));
   const reviewed=practiceBank.filter(q=>wrongIds.has(q.id));
   const completed=new Set(localData.practice.filter(p=>p.student===profile.id&&Number.isInteger(p.station)).map(p=>p.station));
-  const filtered=practiceBank.filter(q=>(grade==='Tất cả'||q.grade===grade)&&(topic==='Tất cả'||topic==='Toán thực tế'&&q.context||q.topic===topic)&&(level==='Tất cả'||q.level===level));
+  const filtered=practiceBank.filter(q=>(topic==='Tất cả'||topic==='Toán thực tế'&&q.context||q.topic===topic)&&(level==='Tất cả'||q.level===level));
   function resetQuestion(){setAnswer(null);setPicked(null);setMatches({});setTries(0);setOutcome('');setError('')}
   function start(list,stationId){
     if(!list.length)return;
@@ -41,12 +41,12 @@ export function Practice({profile,data,refresh}){
     setIndex(0);setResults([]);setStation(stationId);resetQuestion();setNotebook(false);setScreen('run');
   }
   function selectStation(i){
-    setTopic(shapeNames[i]);setGrade('Tất cả');setLevel('Tất cả');
+    setTopic(shapeNames[i]);setLevel('Tất cả');
     start(practiceBank.filter(q=>q.station===i),i);
   }
   function startFiltered(){
     const list=shuffle(filtered);
-    const selected=topic=== 'Tất cả'||topic==='Toán thực tế'||grade!=='Tất cả'||level!=='Tất cả'?list.slice(0,8):list;
+    const selected=topic=== 'Tất cả'||topic==='Toán thực tế'||level!=='Tất cả'?list.slice(0,8):list;
     const i=shapeNames.indexOf(topic);
     start(selected,i>=0&&practiceBank.filter(q=>q.station===i).every(q=>selected.some(s=>s.id===q.id))?i:undefined);
   }
@@ -106,7 +106,6 @@ export function Practice({profile,data,refresh}){
         </button>)}</div>
       </section>
       <section className="practice-sheet"><h2>Chọn lượt luyện</h2>
-        {choices('Lớp',['Tất cả','1','2','3','4','5'],grade,setGrade)}
         {choices('Chủ đề',['Tất cả',...shapeNames,'Toán thực tế'],topic,setTopic)}
         {choices('Mức độ',['Tất cả',...levels],level,setLevel)}
         <div className="practice-actions"><button className="practice-primary" disabled={!filtered.length} onClick={startFiltered}>Bắt đầu luyện <ArrowRight size={18}/></button>

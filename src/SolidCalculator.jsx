@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {BookOpen,Check} from 'lucide-react';
 import {SolidArt} from './SolidLab';
+import {SolidIllustration} from './SolidIllustration';
 import {solids} from './solidGeometry';
 import {solidModes,solidLesson,solidLessonDefaults} from './solidLessons';
 import {numberText,parseMeasure} from './calculatorLesson';
@@ -27,7 +28,9 @@ export function SolidCalculator(){
           <input inputMode="decimal" value={raw[key]} onChange={e=>{setRaw({...raw,[key]:e.target.value});clear()}}/></label>)}</div>
         {error&&<p className="calc-error" role="alert">{error}</p>}
         <p className="calc-sheet-help">Nhập số đo để thay đổi kết quả.</p>
-      </section></div>
+      </section>
+      {lesson&&(!self||result==="correct")&&<SolidIllustration key={index+"-"+mode+"-"+JSON.stringify(raw)} index={index} mode={mode} lesson={lesson}/>}
+      </div>
       <section className="calc-notebook"><div className="calc-notebook-heading"><BookOpen size={22}/><h2>Vở giải toán</h2></div>
         <button className="calc-outline-button" onClick={()=>{setSelf(!self);clear()}}>{self?'Xem lời giải':'Em tự tính'}</button>
         {lesson&&(self&&result!=='correct'?<form className="calc-self" onSubmit={check}><label>Đáp số ({lesson.unit})
