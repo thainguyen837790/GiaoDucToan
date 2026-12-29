@@ -1,0 +1,33 @@
+@font-face{font-family:GeoLora;src:local("Lora");font-display:swap}
+.registration-book{--ink:#14213D;--gold:#C9A45C;--ivory:#FBF8F1;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--ivory);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",sans-serif}
+.registration-book *{box-sizing:border-box}
+.book-cover{background:var(--ink);padding:clamp(18px,3vw,48px);display:flex}
+.book-frame{border:1px solid var(--gold);width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,64px);color:var(--gold);gap:clamp(18px,3vw,48px)}
+.book-brand,.book-quotation blockquote,.registration-inner h1{font-family:GeoLora,"Lora",Georgia,serif}
+.book-brand{font-size:clamp(25px,3vw,46px);letter-spacing:.02em}
+.book-brand span{font-size:.6em;letter-spacing:.12em}
+.geometry-plate{width:min(100%,430px);height:auto;display:block}
+.degree-ring{transform-origin:210px 180px;animation:degree-turn 180s linear infinite}
+@keyframes degree-turn{to{transform:rotate(360deg)}}
+.book-quotation{text-align:center;max-width:440px}
+.book-quotation blockquote{font-size:clamp(21px,2.4vw,38px);line-height:1.45;margin:0;color:var(--ivory)}
+.book-quotation p{font-size:clamp(12px,1vw,16px);line-height:1.6;margin:16px 0 0;color:var(--gold)}
+.registration-panel{display:flex;justify-content:center;align-items:center;padding:clamp(28px,5vw,80px)}
+.registration-inner{width:min(100%,420px)}
+.registration-inner h1{font-size:clamp(34px,3.5vw,54px);font-weight:600;margin:0 0 24px;line-height:1.2}
+.registration-roles{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--gold);margin-bottom:24px}
+.registration-roles button,.registration-login button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:0}
+.registration-roles button{padding:12px 8px;border-bottom:2px solid transparent;border-radius:0}
+.registration-roles button[aria-pressed=true]{border-color:var(--gold);font-weight:700}
+.registration-form{display:flex;flex-direction:column;gap:17px}
+.registration-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.registration-form input{width:100%;font:inherit;font-weight:400;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #ad9e83;border-radius:0;padding:10px 0}
+.registration-form input::placeholder{color:#746e62}
+.registration-book button:focus-visible,.registration-book input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.registration-submit{font:inherit;font-weight:600;background:var(--ink);color:var(--ivory);border:1px solid var(--gold);border-radius:2px;padding:13px;cursor:pointer;margin-top:6px}
+.registration-login{text-align:center;font-size:14px;margin:20px 0 0}
+.registration-login button{padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.registration-hint,.registration-notice{font-size:13px;line-height:1.5;margin:0}
+.registration-notice{color:#833b26}
+@media(max-width:760px){.registration-book{grid-template-columns:1fr}.book-cover{padding:14px}.book-frame{padding:18px;gap:12px}.geometry-plate{width:min(62%,230px)}.book-quotation blockquote{font-size:20px}.book-quotation p{margin-top:6px}.registration-panel{padding:30px 22px 40px}}
+@media(prefers-reduced-motion:reduce){.degree-ring{animation:none}}

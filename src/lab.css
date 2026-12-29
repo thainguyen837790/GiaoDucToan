@@ -1,0 +1,130 @@
+/* Geometry craft desk */
+.geometry-shell{background:#faf7f2;color:#1f2a44;font-family:"Be Vietnam Pro","Segoe UI",sans-serif}
+.geometry-shell>aside{background:#f4efe7;border-color:#e2d9cc}
+.geometry-shell>aside .nav button.active{background:#e2e9fb;color:#244ebc}
+.geometry-shell>aside .sidefoot{background:#ebe4d8;border-color:#ddd2c2;color:#4b5870}
+.geometry-shell>aside .sidefoot b,.geometry-shell>aside .brand{color:#1f2a44}
+.geometry-shell>main>header{background:#faf7f2;border-color:#e4ddd2}
+.geometry-shell #view{padding:20px 26px 32px}
+.geometry-workbench{
+  --ink:#1f2a44;--blue:#2f5bd3;--paper:#faf7f2;--edge:#ddd4c5;
+  container-type:inline-size;color:var(--ink);background:var(--paper);
+  font-family:"Be Vietnam Pro","Segoe UI",sans-serif;font-size:16px;
+  display:flex;flex-direction:column;gap:19px;padding:19px 20px 24px;border-radius:17px;
+}
+.geometry-workbench .lab-heading{
+  height:auto;padding:0 0 13px;background:transparent;border:0;border-bottom:1px solid var(--edge);
+  display:flex;align-items:end;justify-content:space-between;gap:12px;
+}
+.lab-kicker{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#5c6880}
+.lab-heading h1{font-size:clamp(26px,3.5vw,36px);line-height:1.2;letter-spacing:-1.2px;margin:4px 0 0;font-weight:800}
+.lab-heading p{font-size:16px;line-height:1.5;color:#526078;margin:0;max-width:350px}
+.lab-tiles{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;
+  padding:8px 2px 3px;
+}
+.lab-tile{
+  position:relative;min-height:100px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:6px 3px 8px;border:1px solid #d9cdbc;border-radius:10px;background:var(--tile-paper);
+  color:#27344b;font-size:15px;font-weight:700;line-height:1.35;text-align:center;
+  box-shadow:0 2px 0 #d1c4b1;transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
+}
+.lab-tile svg{width:72px;max-width:90%;height:48px;display:block}
+.lab-tile:hover{transform:translateY(-2px)}
+.lab-tile.selected{transform:translateY(-6px);border:2px solid var(--tile-ink);box-shadow:0 5px 0 #c5b59d}
+.lab-workspace{
+  display:grid;grid-template-columns:minmax(95px,10%) minmax(0,1fr) minmax(185px,20%);grid-template-areas:"tools paper notes";
+  gap:12px;align-items:start;
+}
+.geometry-workbench .lab-tools,.geometry-workbench .lab-notebook{
+  position:static;top:auto;bottom:auto;left:auto;z-index:auto;height:auto;width:auto;min-width:0;display:block;
+  padding:13px 10px;gap:0;background:#f0e9dc;border:1px solid var(--edge);border-radius:13px;
+}
+.lab-tools{grid-area:tools}.lab-notebook{grid-area:notes}
+.lab-tools h2,.lab-notebook h2,.lab-paper-heading h2{font-size:17px;line-height:1.35;letter-spacing:-.4px;font-weight:700;margin:0}
+.lab-tools h2{margin:2px 3px 10px}
+.lab-tools>div{display:grid;gap:6px}
+.lab-tools button,.lab-answers button,.lab-hint-button{
+  border:1px solid #d9cfbf;background:#fffaf1;color:#34435c;border-radius:8px;
+  min-height:44px;display:flex;align-items:center;gap:8px;padding:7px 9px;text-align:left;font-size:15px;font-weight:600;
+  transition:background .15s,transform .15s;
+}
+.lab-tools button svg,.lab-hint-button svg{flex-shrink:0;color:#50668c}
+.lab-tools button:hover,.lab-answers button:hover,.lab-hint-button:hover{background:#e8e2d5}
+.lab-tools button.selected,.lab-answers button.chosen{border-color:#8199d8;background:#e2e9fb;color:#244da9}
+.geometry-workbench button:active{transform:translateY(1px)}
+.geometry-workbench button:focus-visible,.lab-pin-hit:focus-visible{outline:3px solid #2f5bd3;outline-offset:3px}
+.lab-paper-wrap{grid-area:paper;min-width:0}
+.lab-paper-heading{display:flex;align-items:center;justify-content:space-between;padding:0 3px 9px;color:#34435c}
+.lab-paper-heading h2{font-size:21px;margin-top:2px}
+.lab-paper-heading>svg{color:#7c8798}
+.lab-paper{
+  position:relative;border:1px solid #d9cdb9;border-radius:11px;background-color:#fffdf5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M20 0H0V20' fill='none' stroke='%23c8d4d7' stroke-opacity='.65' stroke-width='1'/%3E%3C/svg%3E");
+  box-shadow:0 3px 0 #d9cbb6,0 5px 9px #63523a13;
+  height:clamp(280px,39vw,470px);
+}
+.paper-tape{
+  position:absolute;z-index:2;top:-8px;width:49px;height:20px;background:#e4c98d9c;
+  clip-path:polygon(2% 0,97% 5%,100% 20%,97% 35%,100% 48%,96% 62%,100% 80%,97% 100%,2% 96%,4% 83%,0 66%,3% 51%,0 35%,3% 19%);
+  pointer-events:none;
+}
+.tape-left{left:9px;transform:rotate(-16deg)}.tape-right{right:9px;transform:rotate(16deg)}
+.lab-board{display:block;width:100%;height:100%;touch-action:none;overflow:hidden}
+.lab-label{pointer-events:none;user-select:none;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;paint-order:stroke;stroke:#fffdf5;stroke-width:2px;stroke-linejoin:round}
+.lab-pin-hit{cursor:grab;outline:none}
+.lab-pin-hit:active{cursor:grabbing}
+.lab-pin-hit:focus-visible{stroke:#2f5bd3;stroke-width:2;stroke-dasharray:4 3}
+.lab-shape-enter{animation:cardboard-slide .25s ease-out both}
+@keyframes cardboard-slide{from{opacity:.55;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}
+.lab-paper-caption{font-size:14px;line-height:1.5;color:#5e697b;margin:11px 3px 0}
+.lab-found-stamp{
+  position:absolute;right:9px;bottom:9px;pointer-events:none;display:flex;align-items:center;gap:5px;
+  border:2px dashed #268363;border-radius:8px;background:#e0f0e3;color:#236a50;padding:6px 8px;
+  font-size:14px;font-weight:700;transform:rotate(-5deg);animation:stamp-in .25s ease-out both;
+}
+@keyframes stamp-in{from{opacity:0;transform:scale(1.2) rotate(-9deg)}to{opacity:1;transform:scale(1) rotate(-5deg)}}
+.geometry-workbench .lab-notebook{background:#fffaf0;border-left:4px solid #d9ad76;padding:13px 12px}
+.notebook-title{display:flex;align-items:center;gap:8px;color:#304870;margin-bottom:11px}
+.lab-notebook h3{font-size:15px;line-height:1.4;margin:0 0 8px;font-weight:700;color:#34435c}
+.notebook-measures,.notebook-toggles,.lab-discovery{border-top:1px solid #e4d9c7;padding:12px 0}
+.notebook-measures>div,.notebook-measures details p{display:flex;justify-content:space-between;gap:5px;font-size:14px;line-height:1.5}
+.notebook-measures>div+div{margin-top:4px}
+.notebook-measures b{color:#3156ad;white-space:nowrap}
+.notebook-measures details{margin-top:9px;font-size:13px;color:#52617b}
+.notebook-measures summary{cursor:pointer;min-height:36px;display:list-item;line-height:1.5;padding:7px 0}
+.notebook-measures details p{margin:4px 0}
+.notebook-toggles label{display:flex;align-items:center;gap:8px;min-height:38px;font-size:14px;color:#44516a;cursor:pointer}
+.notebook-toggles input{width:17px;height:17px;accent-color:#2f5bd3}
+.lab-discovery{padding-bottom:0}
+.lab-discovery p{font-size:15px;line-height:1.5;margin:5px 0 9px;color:#34435c}
+.lab-answers{display:grid;gap:6px}
+.lab-answers button,.lab-hint-button{font-size:14px;padding:6px 8px}
+.lab-hint-button{width:100%;margin-top:8px;justify-content:center;background:transparent}
+.lab-conclusion{margin-top:9px;padding:8px;border-radius:8px;font-size:14px;line-height:1.45}
+.lab-conclusion.correct{background:#e1f0e5;color:#245d47}.lab-conclusion.retry{background:#f8ebd4;color:#75501e}
+.lab-conclusion p{margin:3px 0 0;font-size:14px;color:inherit}
+.lab-discovery .lab-hint-text{background:#f3ead8;border-radius:7px;padding:8px;font-size:14px;margin:8px 0 0}
+@container (max-width:880px){
+  .lab-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"paper paper" "tools notes"}
+  .lab-tools>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab-paper{height:clamp(300px,49vw,460px)}
+}
+@container (max-width:580px){
+  .geometry-workbench .lab-heading{display:block}
+  .lab-heading p{margin:6px 0 0}
+  .lab-tiles{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:8px;padding:9px 4px 9px}
+  .lab-tile{flex:0 0 92px;scroll-snap-align:start;min-height:92px;font-size:14px}
+  .lab-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"paper" "tools" "notes";gap:14px}
+  .lab-tools>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lab-tools button{justify-content:center;gap:4px;font-size:13px;padding:5px 3px}
+  .lab-tools button svg{width:16px}
+  .lab-paper{height:280px}
+  .geometry-workbench .lab-notebook{padding:14px}
+}
+@media(max-width:760px){.geometry-shell #view{padding:12px 10px 24px}.geometry-workbench{padding:14px 10px;gap:13px}}
+@media(prefers-reduced-motion:reduce){
+  .geometry-workbench *, .geometry-workbench *:before,.geometry-workbench *:after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important
+  }
+}

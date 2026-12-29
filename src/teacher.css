@@ -1,0 +1,64 @@
+.teacher-shell{background:#faf7f2;color:#1f2a44;font-family:"Be Vietnam Pro","Segoe UI",sans-serif}
+.teacher-shell>aside{background:#f4efe7;border-color:#e2d9cc}
+.teacher-shell>main>header{background:#faf7f2;border-color:#e2d9cc}
+.teacher-shell #view{padding:20px 26px 32px}
+.teacher-desk{font-size:16px;line-height:1.55;color:#1f2a44;--edge:#d9cebe}
+.teacher-desk *{box-sizing:border-box}
+.teacher-desk h1,.teacher-desk h2,.teacher-desk h3,.teacher-desk p{margin:0}
+.teacher-desk h1{font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:800}
+.teacher-desk h2{font-size:clamp(22px,2vw,27px);font-weight:700}
+.teacher-desk h3{font-size:19px;font-weight:700}
+.teacher-desk button,.desk-file,.projection-tools button{min-height:44px;border:1px solid #d1c4b2;border-radius:8px;background:#fffdf8;color:#1f2a44;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.teacher-desk button:active:not(:disabled){transform:translateY(2px)}
+.teacher-desk button:disabled{opacity:.55;cursor:default}
+.teacher-desk button:focus-visible,.teacher-desk input:focus-visible,.teacher-desk select:focus-visible,.teacher-desk textarea:focus-visible{outline:3px solid #2f5bd3;outline-offset:2px}
+.teacher-desk .desk-primary{background:#2f5bd3;border-color:#2f5bd3;color:white}
+.teacher-desk .current{background:#e4ebfa;color:#244aaf;border-color:#2f5bd3}
+.desk-heading,.desk-row,.desk-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.desk-heading{justify-content:space-between;margin-bottom:20px}
+.desk-heading p{font-weight:600;color:#695a44}
+.desk-layout{display:block}
+.teacher-side-nav button{min-height:44px}
+.desk-nav{display:flex;flex-direction:column;gap:7px;padding:10px;background:#eee6da;border:1px solid var(--edge);border-radius:12px}
+.desk-nav button{justify-content:flex-start;background:transparent;border-color:transparent}
+.desk-nav button.current{background:#e4ebfa;border-color:#9eb2e2}
+.desk-content,.desk-stack{min-width:0}
+.desk-stack{display:flex;flex-direction:column;gap:15px}
+.desk-paper{display:flex;flex-direction:column;gap:12px;min-width:0;background:#fffdf8;border:1px solid var(--edge);border-radius:13px;padding:clamp(15px,2vw,24px);box-shadow:0 3px 0 #e6ddcf}
+.desk-row{align-items:end}
+.teacher-desk label:not(.desk-check):not(.desk-file){display:flex;flex-direction:column;gap:5px;font-weight:600}
+.teacher-desk input:not([type=checkbox]):not([type=file]),.teacher-desk select,.teacher-desk textarea{font:inherit;color:#1f2a44;background:#fffdf8;border:1px solid #b8aa96;border-radius:8px;min-height:44px;padding:8px 10px;max-width:100%;min-width:0}
+.teacher-desk textarea{min-height:80px}
+.desk-check,.desk-file{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.desk-check input{width:19px;height:19px}
+.desk-file input{max-width:190px}
+.desk-metrics,.desk-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.desk-metrics button{display:flex;flex-direction:column;align-items:flex-start;background:#f3ebdc;padding:14px}
+.desk-metrics strong{font-size:28px;color:#2f5bd3}
+.desk-charts .desk-paper{padding:15px}
+.desk-track{height:13px;border-radius:6px;background:#e5dccd;overflow:hidden}
+.desk-track span{display:block;height:100%;background:#2e9e78}
+.desk-bars{height:120px;display:flex;align-items:end;gap:7px;border-bottom:1px solid var(--edge)}
+.desk-bars>div{height:100%;flex:1;min-width:10px;display:flex;flex-direction:column;justify-content:end;align-items:center}
+.desk-bars span{width:70%;display:block;background:#7798d9;min-height:2px;border-radius:4px 4px 0 0}
+.desk-bars small{font-size:12px;white-space:nowrap}
+.desk-table{overflow-x:auto}
+.desk-table table{width:100%;border-collapse:collapse;text-align:left}
+.desk-table th,.desk-table td{padding:9px 7px;border-bottom:1px solid var(--edge);vertical-align:top}
+.desk-form,.desk-editor{display:flex;flex-direction:column;gap:12px}
+.desk-editor{padding:14px;border:1px solid var(--edge);background:#faf4e9;border-radius:9px}
+.desk-bank{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.desk-bank>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--edge);padding:6px}
+.desk-mini svg{width:95px;height:74px}
+.desk-drawing,.desk-drawing-editor{display:block;width:min(100%,400px);height:auto;border:1px solid #d1c4b2;border-radius:8px;background:#fffdf8}
+.desk-drawing-editor{touch-action:none}
+.task-workbench .desk-drawing{width:min(100%,400px)}
+.task-match{display:flex;flex-direction:column;gap:8px}
+.projection-shell>aside,.projection-shell>main>header{display:none!important}
+.projection-shell>main{width:100%!important;margin:0!important}
+.projection-tools{display:flex;gap:10px;flex-wrap:wrap;padding:12px}
+.projection-shell .geometry-workbench{max-width:none}
+@media(max-width:1100px){.desk-layout{grid-template-columns:1fr}.desk-nav{flex-direction:row;flex-wrap:wrap}.desk-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.teacher-shell #view{padding:12px 10px 24px}.desk-charts,.desk-metrics{grid-template-columns:1fr}.desk-nav button{flex:1 1 135px}.desk-row{align-items:stretch}.desk-row>label{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.teacher-desk *{transition-duration:.01ms!important}}
+@media print{body.printing-assignment .practice-report .practice-print-sheet,body.printing-practice .assignment-print{display:none!important}}
