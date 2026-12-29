@@ -3,7 +3,26 @@ import {shapes,measure,calculate} from './src/geometry.js';
 import {roundedAngles,shapeType,triangleKind,layoutLabels,snapTriangle} from './src/labLayout.js';
 import {defaults,solveLesson,parseMeasure} from './src/calculatorLesson.js';
 import {buildDiagram,alongPolygon} from './src/calculatorDiagram.js';
+import {solids,solidDefaults,solidFaces,projectSolid} from './src/solidGeometry.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
+near(solids[0].measure({a:3})[0],54);
+near(solids[0].measure({a:3})[1],27);
+near(solids[1].measure({a:2,b:3,h:4})[1],24);
+near(solids[4].measure({r:2,h:3})[1],12*Math.PI);
+near(solids[5].measure({r:2,h:3})[1],4*Math.PI);
+near(solids[6].measure({r:3})[1],36*Math.PI);
+for(let i=0;i<solids.length;i++){
+  const dimensions=solidDefaults(i),[area,volume]=solids[i].measure(dimensions);
+  assert.ok(area>0&&volume>0);
+  if(i===6)continue;
+  const faces=solidFaces(i,dimensions);
+  for(const yaw of [0,.65,Math.PI])for(const pitch of [0,.36,1.2]){
+    const visible=projectSolid(faces,yaw,pitch);
+    assert.ok(visible.length>0);
+    assert.ok(visible.every(f=>f.vertices.flat().every(Number.isFinite)&&Number.isFinite(f.light)));
+  }
+}
+console.log('Solid geometry tests passed.');
 near(calculate(1,{a:5}).area,25);
 near(calculate(2,{a:8,b:4}).perimeter,24);
 near(calculate(0,{a:3,b:4,c:5}).area,6);

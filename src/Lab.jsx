@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Pencil,PenLine,RotateCw,ZoomIn,ZoomOut,RotateCcw,Lightbulb,Check,Stamp,Eye,Move} from 'lucide-react';
 import {shapes,measure,format,distance} from './geometry';
 import {triangleKind,snapTriangle,shapeType,roundedAngles,sideFormat,layoutLabels} from './labLayout';
+import {SolidLab} from './SolidLab';
 
 const inks=['#2F5BD3','#B47828','#278467','#925EA5','#C65D47','#397D9A','#B37E24'];
 const papers=['#E6ECFC','#F7E5BE','#DDEEE3','#ECE2F2','#F5DED5','#DDEBF0','#F7EACB'];
@@ -59,6 +60,7 @@ function crosses(p){
   return (c(a,b,d)*c(a,b,e)<0&&c(d,e,a)*c(d,e,b)<0)||(c(b,d,e)*c(b,d,a)<0&&c(e,a,b)*c(e,a,d)<0);
 }
 export function Lab({initialShape=0}){
+  const [solidMode,setSolidMode]=useState(false);
   const [shape,setShape]=useState(initialShape),[points,setPoints]=useState(shapes[initialShape].points.map(p=>[...p]));
   const [custom,setCustom]=useState(false),[drawing,setDrawing]=useState(false),[lineMode,setLineMode]=useState(false);
   const [marks,setMarks]=useState([]),[segments,setSegments]=useState([]);
@@ -162,7 +164,12 @@ export function Lab({initialShape=0}){
   const rounded=circle?[]:roundedAngles(m.angles);
   return <div className="geometry-workbench">
     <header className="lab-heading"><div><span className="lab-kicker">BÀN THỦ CÔNG HÌNH HỌC</span><h1>Khám phá hình học</h1></div>
-      <p>Chọn một miếng bìa, kéo các đỉnh và khám phá trên giấy.</p></header>
+      <p>{solidMode?'Chọn một hình khối, kéo để xoay và khám phá số đo.':'Chọn một miếng bìa, kéo các đỉnh và khám phá trên giấy.'}</p></header>
+    <div className="lab-categories" aria-label="Nhóm hình">
+      <button aria-pressed={!solidMode} onClick={()=>setSolidMode(false)}>Hình phẳng · 2D</button>
+      <button aria-pressed={solidMode} onClick={()=>setSolidMode(true)}>Hình khối · 3D</button>
+    </div>
+    {solidMode?<SolidLab/>:<>
     <div className="lab-tiles">{shapes.map((s,i)=><button key={s.name} className={'lab-tile '+(shape===i&&!custom?'selected':'')}
       style={{'--tile-paper':papers[i],'--tile-ink':inks[i]}} aria-pressed={shape===i&&!custom} onClick={()=>reset(i)}>
       <Tile index={i}/><span>{s.name}</span></button>)}</div>
@@ -222,6 +229,6 @@ export function Lab({initialShape=0}){
         </div>
         {hasShape&&<Discovery key={type+'-'+questionVersion} type={type}/>}
       </aside>
-    </div>
+    </div></>}
   </div>;
 }
