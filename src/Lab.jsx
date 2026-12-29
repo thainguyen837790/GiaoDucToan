@@ -66,11 +66,11 @@ export function Lab({initialShape=0}){
   const [sides,setSides]=useState(true),[angles,setAngles]=useState(true),[names,setNames]=useState(true);
   const [stamp,setStamp]=useState(''),[questionVersion,setQuestionVersion]=useState(0);
   const svg=useRef(null),group=useRef(null),drag=useRef(null),lastKind=useRef(''),timer=useRef(null);
-  const circle=shape===6&&!custom,type=shapeType(points,circle),m=measure(points,circle);
+  const circle=shape===6&&!custom,hasShape=points.length>=3||circle,type=shapeType(points,circle),m=measure(points,circle);
   const scale=screenScale*zoom;
   const bounds=narrow?[70,0,530,340]:[0,0,600,340];
-  const layout=circle?{labels:[],arcs:[],leaders:[]}:layoutLabels(points,{scale,sides,angles,names,bounds});
-  const title=type>=0?shapes[type].name:'Tứ giác';
+  const layout=circle||!hasShape?{labels:[],arcs:[],leaders:[]}:layoutLabels(points,{scale,sides,angles,names,bounds});
+  const title=!hasShape?'Tờ giấy trống':type>=0?shapes[type].name:'Tứ giác';
   useEffect(()=>{
     const update=()=>{if(!svg.current)return;const {width,height}=svg.current.getBoundingClientRect();
       const compact=width<480;setNarrow(compact);setScreenScale(Math.min(width/(compact?460:600),height/340)||1)};
@@ -145,7 +145,13 @@ export function Lab({initialShape=0}){
     commit(next,i);
   }
   const tools=[
-    [drawing?'Xong vẽ':'Vẽ hình',drawing?Check:Pencil,()=>{setDrawing(!drawing);setLineMode(false);setMarks([])},drawing],
+    [drawing?'Xong vẽ':'Vẽ hình',drawing?Check:Pencil,()=>{
+      if(!drawing){
+        setPoints([]);setCustom(true);setSegments([]);setStamp('');setRotation(0);setZoom(1);
+        drag.current=null;lastKind.current='';clearTimeout(timer.current);
+      }
+      setDrawing(!drawing);setLineMode(false);setMarks([]);
+    },drawing],
     ['Đoạn thẳng',PenLine,()=>{setLineMode(!lineMode);setDrawing(false);setMarks([])},lineMode],
     ['Xoay',RotateCw,()=>setRotation(r=>(r+15)%360)],
     ['Phóng to',ZoomIn,()=>setZoom(z=>Math.min(1.4,z+.1))],
@@ -170,7 +176,7 @@ export function Lab({initialShape=0}){
           <svg ref={svg} viewBox={narrow?'70 0 460 340':'0 0 600 340'} className="lab-board" onPointerDown={down} onPointerMove={move}
             onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null} aria-label="Tờ giấy hình học tương tác">
             <g ref={group} transform={'translate(300 170) rotate('+rotation+') scale('+zoom+') translate(-300 -170)'}>
-              <g key={shape} className="lab-shape-enter">
+              {hasShape&&<g key={shape} className="lab-shape-enter">
                 {circle?<><circle data-body="true" cx={points[0][0]} cy={points[0][1]} r={distance(...points)}
                   fill={color} fillOpacity=".13" stroke={color} strokeWidth={2.5/scale}/>
                   <line x1={points[0][0]} y1={points[0][1]} x2={points[1][0]} y2={points[1][1]} stroke={color} strokeDasharray="5 4" strokeWidth={1.5/scale} pointerEvents="none"/>
@@ -192,7 +198,7 @@ export function Lab({initialShape=0}){
                   <circle cx={p[0]} cy={p[1]} r={22/scale} fill="transparent" data-point={i} className="lab-pin-hit"
                     tabIndex="0" role="button" aria-label={'Đỉnh '+(circle?(i?'bán kính':'tâm'):'ABCD'[i])+', dùng phím mũi tên để di chuyển'} onKeyDown={e=>keyMove(e,i)}/>
                 </g>)}
-              </g>
+              </g>}
               {segments.map(([a,b],i)=><g key={i} pointerEvents="none"><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#a7652d" strokeWidth={2/scale}/>
                 <circle cx={a[0]} cy={a[1]} r={3/scale} fill="#a7652d"/><circle cx={b[0]} cy={b[1]} r={3/scale} fill="#a7652d"/>
                 {sides&&<text className="lab-label" x={(a[0]+b[0])/2} y={(a[1]+b[1])/2-12/scale} textAnchor="middle" fontSize={13/scale}>{sideFormat(distance(a,b)/20)} cm</text>}</g>)}
@@ -202,19 +208,19 @@ export function Lab({initialShape=0}){
           {stamp&&<div className="lab-found-stamp" role="status"><Stamp size={18}/> Em tìm ra rồi!</div>}
         </div>
         <div className="lab-paper-caption" aria-live="polite">{drawing?'Chạm 3 hoặc 4 điểm rồi chọn Xong vẽ.':lineMode?'Chạm hai điểm để vẽ đoạn thẳng.':
-          'Kéo đinh ghim để đổi hình. Kéo phần thân để di chuyển.'}{type===0&&!drawing&&!lineMode&&' Đỉnh gần vị trí cân hoặc đều sẽ tự khớp.'}</div>
+          !hasShape?'Chọn một hình mẫu hoặc bấm Vẽ hình để bắt đầu.':'Kéo đinh ghim để đổi hình. Kéo phần thân để di chuyển.'}{type===0&&!drawing&&!lineMode&&' Đỉnh gần vị trí cân hoặc đều sẽ tự khớp.'}</div>
       </section>
       <aside className="lab-notebook"><div className="notebook-title"><Eye size={20}/><h2>Sổ tay khám phá</h2></div>
-        <div className="notebook-measures"><h3>Số đo</h3><div><span>Chu vi</span><b>{sideFormat(m.perimeter)} cm</b></div>
+        {hasShape&&<div className="notebook-measures"><h3>Số đo</h3><div><span>Chu vi</span><b>{sideFormat(m.perimeter)} cm</b></div>
           <div><span>Diện tích</span><b>{format(m.area)} cm²</b></div>
           {!circle&&<details><summary>Số đo từng cạnh và góc</summary>
             {m.sides.map((v,i)=><p key={i}>{'ABCD'[i]}{'ABCD'[(i+1)%points.length]} · {sideFormat(v)} cm · góc {rounded[i]}°</p>)}</details>}
-        </div>
+        </div>}
         <div className="notebook-toggles"><h3>Hiển thị trên giấy</h3>
           {[[sides,setSides,'Độ dài cạnh'],[angles,setAngles,'Số đo góc'],[names,setNames,'Tên đỉnh']].map(([v,set,label])=>
             <label key={label}><input type="checkbox" checked={v} onChange={e=>set(e.target.checked)}/>{label}</label>)}
         </div>
-        <Discovery key={type+'-'+questionVersion} type={type}/>
+        {hasShape&&<Discovery key={type+'-'+questionVersion} type={type}/>}
       </aside>
     </div>
   </div>;
