@@ -6,8 +6,8 @@ try {
   await connectDatabase();
   if(process.env.SEED_DEMO==='true')await seed();
   const port=Number(process.env.PORT||3001);
-  app.listen(port,'127.0.0.1',()=>console.log('GeoMath API: http://127.0.0.1:'+port));
+  app.listen(port,process.env.HOST||'0.0.0.0',()=>console.log('GeoMath API: http://127.0.0.1:'+port));
 } catch(error) {
-  console.error('Không thể khởi động MongoDB. Kiểm tra MONGODB_URI và dịch vụ MongoDB.');
+  console.error('Không thể khởi động PostgreSQL. Kiểm tra DATABASE_URL và kết nối cơ sở dữ liệu.');
   process.exitCode=1;
 }

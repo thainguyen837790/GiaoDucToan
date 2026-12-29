@@ -2,10 +2,9 @@ import React,{useState} from 'react';
 import {GraduationCap,UserRound,BookOpen} from 'lucide-react';
 import {api} from './shared';
 import {EntryLandscape} from './EntryLandscape';
-import {RegistrationDesign} from './RegistrationDesign';
 import './entry.css';
 export function EntryPage({onEnter}){
-  const [mode,setMode]=useState('register'),[role,setRole]=useState('student'),[name,setName]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const [mode,setMode]=useState('login'),[role,setRole]=useState('student'),[name,setName]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   function changeMode(value){setMode(value);setError('');if(role==='admin')setRole('student')}
   function changeRole(value){setRole(value);setError('');setName('')}
   async function enter(e){
@@ -18,7 +17,6 @@ export function EntryPage({onEnter}){
     try{onEnter(await api('login',{name:r==='student'?'Minh Anh':'Giáo viên',role:r}))}
     catch(err){setError(err.message)}finally{setBusy(false)}
   }
-  if(mode==='register') return <RegistrationDesign onLogin={()=>changeMode('login')}/>;
   return <div className="entry-page">
     <section className="entry-illustration">
       <div className="entry-logo"><div className="brand"><div className="logo">

@@ -1,58 +1,62 @@
 # GeoMath AI
 
-Ứng dụng học hình học gồm frontend React và API Express kết nối MongoDB.
+Ứng dụng học hình học dùng React/Vite, Node.js/Express, PostgreSQL và Prisma 6.
 
 ## Chạy trên máy
 
-Cần Node.js 20.19 trở lên và một MongoDB đang hoạt động.
+Cần Node.js 20.19 trở lên và PostgreSQL. Tạo một cơ sở dữ liệu tên `geomath` bằng công cụ quản lý PostgreSQL của bạn.
 
 ```powershell
 npm install
 Copy-Item .env.example .env
+```
+
+Nếu đã có `.env`, giữ tệp hiện tại và thêm `DATABASE_URL` trỏ đến PostgreSQL của bạn. Mẫu có trong `.env.example`. Thay tên người dùng, mật khẩu, cổng và tên cơ sở dữ liệu cho phù hợp.
+
+```powershell
+npm run db:generate
+npm run db:deploy
+npm run db:seed
 npm run dev
 ```
 
-Mở địa chỉ Vite in trong terminal, thường là `http://127.0.0.1:5173`. API chạy ở cổng 3001. Trong `.env`, đặt `MONGODB_URI` trỏ đến cơ sở dữ liệu cần dùng. `SEED_DEMO=true` tạo hồ sơ và lớp mẫu khi cơ sở dữ liệu chưa có người dùng.
+Vite in địa chỉ giao diện trong terminal, thường là http://127.0.0.1:5173. API mặc định chạy ở cổng 3001. `SEED_DEMO=true` cũng tạo hồ sơ và lớp mẫu khi cơ sở dữ liệu chưa có người dùng.
 
-Để chạy bản đã build trên máy
+Để chạy bản build bằng Express trên cùng một địa chỉ
 
 ```powershell
 npm run build
 npm start
 ```
 
-Express phục vụ thư mục `dist` tại địa chỉ API. Có thể dùng `npm run client` và `npm run server` để chạy riêng từng phần.
+## Cơ sở dữ liệu
 
-## Chức năng
+Schema nằm tại `prisma/schema.prisma`, migration tại `prisma/migrations/`. Khi sửa schema trong môi trường phát triển, dùng `npm run db:migrate -- --name ten_thay_doi`. Khi triển khai, dùng `npm run db:deploy` với migration đã lưu trong Git.
 
-- Phòng hình học SVG hỗ trợ kéo đỉnh, di chuyển hình, xoay, thu phóng, vẽ điểm và hiển thị số đo.
-- Máy tính chu vi, diện tích và luyện tập có phản hồi.
-- Học sinh mở bài, lưu tiến trình, nộp bài và xem kết quả.
-- Giáo viên quản lý lớp, tạo và giao bài, sửa bài chưa có lượt nộp, xóa bài, xem trạng thái và báo cáo.
-- Hồ sơ cá nhân, danh sách hồ sơ và bảng tổng quan.
-- Dữ liệu chính lưu trong MongoDB. Giao diện tải lại dữ liệu định kỳ mỗi 5 giây.
+Nếu cần chuyển dữ liệu MongoDB cũ, xuất từng collection bằng `mongoexport --jsonArray` vào một thư mục riêng. Tên tệp cần là `users.json`, `students.json`, `classes.json`, `assignments.json`, `questions.json`, `submissions.json`, `submissionArchives.json`, `learningProgress.json`, `practice.json` và `practiceAttempts.json`. Ví dụ
 
-## Cấu trúc
+```powershell
+mongoexport --uri "$env:MONGODB_URI" --collection users --jsonArray --out .local/export/users.json
+npm run db:import -- .local/export
+```
 
-- `src/` chứa React, các trang học tập, phòng SVG, phép tính và thành phần giao diện theo mẫu shadcn/ui.
-- `src/components/ui/` chứa Button, Input và Card dùng chung.
-- `backend/models/` chứa các schema Mongoose.
-- `backend/services/`, `controllers/` và `routes/` phân tách nghiệp vụ và API.
-- `server.js` khởi động Express và kết nối MongoDB.
-- `legacy/` lưu mã JavaScript của bản trước.
-
-## Giới hạn quan trọng
-
-Bản hiện tại dùng hồ sơ demo theo tên. Chưa có đăng nhập bằng email và mật khẩu, JWT, khôi phục mật khẩu hoặc phân quyền được xác thực ở máy chủ. Việc ẩn mục điều hướng theo vai trò chỉ phục vụ trải nghiệm giao diện. API hiện trả dữ liệu demo chung. Không dùng bản này cho dữ liệu học sinh thật hoặc triển khai công khai.
-
-Chưa tích hợp mô hình AI. Tên GeoMath AI là tên sản phẩm, không có chức năng trợ lý AI giả lập.
+Xuất các collection còn lại trước khi nhập. Công cụ nhập giữ ID và bỏ qua bản ghi trùng khóa. Nên nhập vào cơ sở dữ liệu trống trước khi chạy seed và đối chiếu số lượng bản ghi. Sao lưu dữ liệu gốc trước khi chuyển. Dữ liệu xuất có thể chứa thông tin cá nhân, hãy giữ ngoài Git.
 
 ## Kiểm tra
 
 ```powershell
 npm test
-node scripts/check-ui.js
 npm run build
+npm run test:integration
 ```
 
-`npm run test:integration` kiểm tra tạo lớp, giao bài, cập nhật tiến trình, nộp bài và xóa bài qua API đang chạy. Bài kiểm thử tạo hồ sơ và lớp mới, vì vậy chỉ chạy với cơ sở dữ liệu thử nghiệm.
+Kiểm thử tích hợp cần API đang chạy và tạo dữ liệu thử nghiệm. Chỉ chạy trên cơ sở dữ liệu thử. Có thể đặt `TEST_API_URL` để chọn địa chỉ API.
+
+## Cấu trúc và giới hạn
+
+- `src/` chứa giao diện React.
+- `backend/` chứa Express, lớp truy cập Prisma và nghiệp vụ học tập.
+- `server.js` khởi động API và phục vụ bản build Vite.
+- `legacy/` lưu giao diện cũ.
+
+Bản hiện tại sử dụng hồ sơ demo theo tên. Chưa có xác thực bằng mật khẩu hoặc phân quyền được xác thực ở máy chủ. Không dùng bản demo cho dữ liệu học sinh thật hoặc triển khai công khai. GeoMath AI là tên sản phẩm, hiện chưa tích hợp mô hình AI.

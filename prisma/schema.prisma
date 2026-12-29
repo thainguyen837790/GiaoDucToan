@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id   String @id @default(uuid())
+  name String
+  role String
+}
+
+model Student {
+  id     String @id @default(uuid())
+  userId String @unique
+  notes  String?
+}
+
+model Class {
+  id       String   @id @default(uuid())
+  name     String
+  teacher  String?
+  students String[] @default([])
+}
+
+model Assignment {
+  id              String   @id @default(uuid())
+  title           String?
+  topic           String?
+  grade           String?
+  level           String?
+  deadline        String?
+  instructions    String?
+  notebookEnabled Boolean  @default(true)
+  students        String[] @default([])
+  questions       String[] @default([])
+  teacher         String?
+  reminders       Json?
+}
+
+model Question {
+  id         String   @id @default(uuid())
+  assignment String?
+  text       String?
+  type       String?
+  options    String[] @default([])
+  answer     Json?
+  solution   String?
+  shape      Int?
+  drawing    Json?
+}
+
+model Submission {
+  id         String   @id @default(uuid())
+  assignment String?
+  student    String?
+  answers    Json?
+  score      Float?
+  total      Float?
+  date       DateTime?
+  duration   Float?
+  manual     Json?
+  feedback   String?
+  pending    Boolean?
+}
+
+model SubmissionArchive {
+  id         String   @id @default(uuid())
+  submission Json?
+  date       DateTime?
+}
+
+model LearningProgress {
+  id         String @id @default(uuid())
+  assignment String
+  student    String
+  answers    Json?
+  flags      Int[]  @default([])
+  strokes    Json?
+  started    Float?
+
+  @@unique([assignment, student])
+}
+
+model Practice {
+  id          String   @id @default(uuid())
+  student     String?
+  score       Float?
+  total       Float?
+  date        DateTime?
+  station     Int?
+  questionIds String[] @default([])
+  clientId    String?
+}
+
+model PracticeAttempt {
+  id      String   @id @default(uuid())
+  student String?
+  question String?
+  answer  Json?
+  correct Boolean?
+  attempt Float?
+  date    DateTime?
+  clientId String?
+}

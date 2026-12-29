@@ -22,4 +22,4 @@ await request('/practice','POST',{student:student.id,score:1,total:1,questionIds
 const state=await request('/state');assert.ok(state.results.some(r=>r.assignment===assignment.id));
 assert.ok(state.attempts.some(a=>a.id===mistake.id));
 await request('/assignments/'+assignment.id,'DELETE');
-console.log('MongoDB CRUD integration passed.');
+console.log('PostgreSQL CRUD integration passed.');
