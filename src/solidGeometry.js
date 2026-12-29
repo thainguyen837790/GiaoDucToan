@@ -1,36 +1,12 @@
 export const solids=[
   {name:'Hình lập phương',fields:[['a','Cạnh',6]],measure:({a})=>[6*a*a,a**3]},
-  {name:'Hình hộp chữ nhật',fields:[['a','Dài',8],['b','Rộng',5],['h','Cao',6]],measure:({a,b,h})=>[2*(a*b+a*h+b*h),a*b*h]},
-  {name:'Lăng trụ tam giác',fields:[['a','Cạnh đáy đều',6],['h','Chiều cao',8]],measure:({a,h})=>[Math.sqrt(3)*a*a/2+3*a*h,Math.sqrt(3)*a*a*h/4]},
-  {name:'Hình chóp tứ giác đều',fields:[['a','Cạnh đáy',7],['h','Chiều cao',8]],measure:({a,h})=>[a*a+2*a*Math.hypot(h,a/2),a*a*h/3]},
-  {name:'Hình trụ',fields:[['r','Bán kính',4],['h','Chiều cao',8]],measure:({r,h})=>[2*Math.PI*r*(r+h),Math.PI*r*r*h]},
-  {name:'Hình nón',fields:[['r','Bán kính',4],['h','Chiều cao',8]],measure:({r,h})=>[Math.PI*r*(r+Math.hypot(r,h)),Math.PI*r*r*h/3]},
-  {name:'Hình cầu',fields:[['r','Bán kính',5]],measure:({r})=>[4*Math.PI*r*r,4*Math.PI*r**3/3]}
+  {name:'Hình hộp chữ nhật',fields:[['a','Dài',8],['b','Rộng',5],['h','Cao',6]],measure:({a,b,h})=>[2*(a*b+a*h+b*h),a*b*h]}
 ];
 export function solidDefaults(index){return Object.fromEntries(solids[index].fields.map(([key,,value])=>[key,value]))}
-
-// Convex surfaces in model coordinates. The viewer projects and shades each face.
-export function solidFaces(index,{a,b,h,r}){
-  const prism=(lower,upper)=>[
-    lower,upper,...lower.map((p,i)=>[p,lower[(i+1)%lower.length],upper[(i+1)%upper.length],upper[i]])
-  ];
-  const box=(x,z,y)=>[-1,1].map(s=>[[-x/2,s*y/2,-z/2],[x/2,s*y/2,-z/2],[x/2,s*y/2,z/2],[-x/2,s*y/2,z/2]]);
-  if(index===0||index===1){const [lo,hi]=box(a,index===0?a:b,index===0?a:h);return prism(lo,hi)}
-  if(index===2){
-    const t=Math.sqrt(3)*a/2,base=[[-a/2,-t/3],[a/2,-t/3],[0,2*t/3]];
-    return prism(base.map(([x,z])=>[x,-h/2,z]),base.map(([x,z])=>[x,h/2,z]));
-  }
-  if(index===3){
-    const base=box(a,a,h)[0],tip=[0,h/2,0];
-    return [base,...base.map((p,i)=>[p,base[(i+1)%4],tip])];
-  }
-  if(index===4||index===5){
-    const ring=y=>Array.from({length:64},(_,i)=>[r*Math.cos(i*Math.PI/32),y,r*Math.sin(i*Math.PI/32)]);
-    const base=ring(-h/2);
-    if(index===4)return prism(base,ring(h/2));
-    return [base,...base.map((p,i)=>[p,base[(i+1)%64],[0,h/2,0]])];
-  }
-  return [];
+export function solidFaces(index,{a,b,h}){
+  const x=a,z=index===0?a:b,y=index===0?a:h;
+  const [lo,hi]=[-1,1].map(s=>[[-x/2,s*y/2,-z/2],[x/2,s*y/2,-z/2],[x/2,s*y/2,z/2],[-x/2,s*y/2,z/2]]);
+  return [lo,hi,...lo.map((p,i)=>[p,lo[(i+1)%4],hi[(i+1)%4],hi[i]])];
 }
 export function projectSolid(faces,yaw,pitch){
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
@@ -44,7 +20,24 @@ export function projectSolid(faces,yaw,pitch){
     let normal=cross(sub(face[1],face[0]),sub(face[2],face[0]));
     if(dot(normal,sub(mid,center))<0)normal=normal.map(v=>-v);
     const length=Math.hypot(...normal)||1,n=rotate(normal.map(v=>v/length));
-    const vertices=face.map(rotate);
-    return {vertices,normal:n,depth:rotate(mid)[2],light:Math.max(0,Math.min(1,(-.45*n[0]+.7*n[1]+.55*n[2]+1)/2))};
+    return {vertices:face.map(rotate),normal:n,depth:rotate(mid)[2],light:Math.max(0,Math.min(1,(-.45*n[0]+.7*n[1]+.55*n[2]+1)/2))};
   }).filter(f=>f.normal[2]>0.0001).sort((a,b)=>a.depth-b.depth);
+}
+export const drawView={yaw:.65,pitch:.55,scale:10,origin:[240,235]};
+export function drawProject([x,y,z]){
+  const {yaw,pitch,scale,origin}=drawView;
+  const u=x*Math.cos(yaw)+z*Math.sin(yaw),w=-x*Math.sin(yaw)+z*Math.cos(yaw);
+  return [origin[0]+u*scale,origin[1]-(y*Math.cos(pitch)-w*Math.sin(pitch))*scale];
+}
+export function groundPoint([px,py]){
+  const {yaw,pitch,scale,origin}=drawView;
+  const u=(px-origin[0])/scale,w=(py-origin[1])/(scale*Math.sin(pitch));
+  return [u*Math.cos(yaw)-w*Math.sin(yaw),u*Math.sin(yaw)+w*Math.cos(yaw)];
+}
+export function drawnBase(index,start,end){
+  const size=n=>Math.max(1,Math.min(12,Math.round(Math.abs(n)*2)/2));
+  const dx=end[0]-start[0],dz=end[1]-start[1];
+  let a=size(dx),b=size(dz);
+  if(index===0)a=b=size(Math.max(Math.abs(dx),Math.abs(dz)));
+  return {dimensions:index===0?{a}:{a,b,h:4},center:[start[0]+Math.sign(dx||1)*a/2,start[1]+Math.sign(dz||1)*b/2]};
 }

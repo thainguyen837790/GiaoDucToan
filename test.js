@@ -3,14 +3,11 @@ import {shapes,measure,calculate} from './src/geometry.js';
 import {roundedAngles,shapeType,triangleKind,layoutLabels,snapTriangle} from './src/labLayout.js';
 import {defaults,solveLesson,parseMeasure} from './src/calculatorLesson.js';
 import {buildDiagram,alongPolygon} from './src/calculatorDiagram.js';
-import {solids,solidDefaults,solidFaces,projectSolid} from './src/solidGeometry.js';
+import {solids,solidDefaults,solidFaces,projectSolid,drawProject,groundPoint,drawnBase} from './src/solidGeometry.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
 near(solids[0].measure({a:3})[0],54);
 near(solids[0].measure({a:3})[1],27);
 near(solids[1].measure({a:2,b:3,h:4})[1],24);
-near(solids[4].measure({r:2,h:3})[1],12*Math.PI);
-near(solids[5].measure({r:2,h:3})[1],4*Math.PI);
-near(solids[6].measure({r:3})[1],36*Math.PI);
 for(let i=0;i<solids.length;i++){
   const dimensions=solidDefaults(i),[area,volume]=solids[i].measure(dimensions);
   assert.ok(area>0&&volume>0);
@@ -22,6 +19,11 @@ for(let i=0;i<solids.length;i++){
     assert.ok(visible.every(f=>f.vertices.flat().every(Number.isFinite)&&Number.isFinite(f.light)));
   }
 }
+for(const [x,z] of [[0,0],[3,-4],[-2,5]]){
+  const p=groundPoint(drawProject([x,0,z]));near(p[0],x);near(p[1],z);
+}
+const cube=drawnBase(0,[0,0],[3,5]);near(cube.dimensions.a,5);
+const box=drawnBase(1,[0,0],[3,-5]);near(box.dimensions.a,3);near(box.dimensions.b,5);
 console.log('Solid geometry tests passed.');
 near(calculate(1,{a:5}).area,25);
 near(calculate(2,{a:8,b:4}).perimeter,24);
@@ -64,8 +66,8 @@ import {practiceBank,shapeNames,isCorrect} from './shared/practiceBank.js';
 import {assignmentCorrect,assignmentAnswerText} from './shared/assignmentAnswer.js';
 import {workbook} from './src/excel.js';
 assert.equal(new Set(practiceBank.map(q=>q.id)).size,practiceBank.length);
-assert.equal(shapeNames.length,7);
-for(let i=0;i<7;i++)assert.ok(practiceBank.some(q=>q.station===i));
+assert.equal(shapeNames.length,9);
+for(let i=0;i<shapeNames.length;i++)assert.ok(practiceBank.some(q=>q.station===i));
 for(const type of ['choice','number','shape','match','boolean'])assert.ok(practiceBank.some(q=>q.type===type));
 for(const q of practiceBank){
   const answer=q.type==='match'?Object.fromEntries(q.options.map(id=>[id,id])):q.answer;
@@ -84,3 +86,17 @@ const xlsx=new Uint8Array(await workbook([['Họ tên','Điểm'],['Minh Anh','9
 assert.equal(new DataView(xlsx.buffer).getUint32(0,true),0x04034b50);
 assert.ok(new TextDecoder().decode(xlsx).includes('Minh Anh'));
 console.log('Assignment and workbook tests passed.');
+
+import {solidLesson,solidLessonDefaults} from './src/solidLessons.js';
+for(const index of [0,1])for(const mode of ['p','s','v']){
+  const lesson=solidLesson(index,mode,solidLessonDefaults(index));
+  assert.ok(lesson.value>0&&lesson.formula&&lesson.unit);
+}
+near(solidLesson(0,'p',{a:3}).value,12);
+near(solidLesson(0,'s',{a:3}).value,54);
+near(solidLesson(0,'v',{a:3}).value,27);
+near(solidLesson(1,'p',{a:4,b:3,h:2}).value,14);
+near(solidLesson(1,'s',{a:4,b:3,h:2}).value,52);
+near(solidLesson(1,'v',{a:4,b:3,h:2}).value,24);
+assert.throws(()=>solidLesson(1,'s',{a:4,b:0,h:2}));
+console.log('Solid lesson tests passed.');

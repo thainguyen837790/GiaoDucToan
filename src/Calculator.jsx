@@ -4,6 +4,7 @@ import {shapes} from './geometry';
 import {defaults,lessonSpec,solveLesson,parseMeasure,numberText} from './calculatorLesson';
 import {buildDiagram,polygonPath} from './calculatorDiagram';
 import {CalculatorIllustration} from './CalculatorIllustration';
+import {SolidCalculator} from './SolidCalculator';
 const inks=['#2f5bd3','#ad7425','#2b8969','#925da2','#bf624a','#397c95','#ad7926'];
 const papers=['#e5ecfb','#f5e7c7','#e0eee3','#eee3f0','#f5e1d9','#deedf0','#f5eacb'];
 function Thumbnail({index}){
@@ -54,7 +55,7 @@ function Solution({lesson,mode,step,setStep,fields}){
     </div>
   </>;
 }
-export function Calculator(){
+function FlatCalculator(){
   const [shape,setShape]=useState(0),[mode,setMode]=useState('p'),[raw,setRaw]=useState(()=>defaults(0,'p'));
   const [step,setStep]=useState(1),[self,setSelf]=useState(false),[answer,setAnswer]=useState('');
   const [status,setStatus]=useState(''),[hints,setHints]=useState(0),[solution,setSolution]=useState(false);
@@ -123,4 +124,12 @@ export function Calculator(){
       </section>
     </div>
   </div>;
+}
+
+export function Calculator(){
+  const [group,setGroup]=useState('flat');
+  return <><div className="calc-group" aria-label="Nhóm hình">
+    {[['flat','Hình phẳng · 2D'],['solid','Hình khối · 3D']].map(([id,label])=><button key={id}
+      aria-pressed={group===id} onClick={()=>setGroup(id)}>{label}</button>)}
+  </div>{group==='flat'?<FlatCalculator/>:<SolidCalculator/>}</>;
 }

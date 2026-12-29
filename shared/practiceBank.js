@@ -1,4 +1,4 @@
-export const shapeNames=['Tam giác','Hình vuông','Hình chữ nhật','Hình thoi','Hình bình hành','Hình thang','Hình tròn'];
+export const shapeNames=['Tam giác','Hình vuông','Hình chữ nhật','Hình thoi','Hình bình hành','Hình thang','Hình tròn','Hình lập phương','Hình hộp chữ nhật'];
 export const levels=['Nhận biết','Thông hiểu','Vận dụng'];
 const bank=[];
 function station(i,grade,rows){
@@ -95,3 +95,20 @@ earlyPrompts.forEach(([prompt,explanation],i)=>{
     prompt:i===6?'Đường bao hình tròn là đường cong.':'Hình '+['tam giác','vuông','chữ nhật','thoi','bình hành','thang'][i]+' có các cạnh là đoạn thẳng.',
     options:['Đúng','Sai'],answer:0,hint:'Em dùng ngón tay lần theo đường bao của hình.',explanation});
 });
+
+station(7,'5',[
+  choice('Hình lập phương có bao nhiêu mặt?',['4','6','8'],1,'Em đếm cả mặt trên và mặt dưới.','Hình lập phương có 6 mặt vuông.'),
+  truth('Các cạnh của hình lập phương bằng nhau.',true,'Em so sánh các cạnh.','Hình lập phương có 12 cạnh bằng nhau.'),
+  number('Đáy hình lập phương có cạnh 4 cm. Chu vi đáy là bao nhiêu?',16,'cm','Đáy là hình vuông.','4 × 4 = 16 cm.'),
+  number('Hình lập phương cạnh 3 cm có diện tích toàn phần bao nhiêu?',54,'cm²','Em tính diện tích một mặt rồi nhân 6.','6 × 3 × 3 = 54 cm².'),
+  number('Hình lập phương cạnh 5 cm có thể tích bao nhiêu?',125,'cm³','Em nhân cạnh ba lần.','5 × 5 × 5 = 125 cm³.'),
+  number('Một hộp lập phương cạnh 2 dm có diện tích toàn phần bao nhiêu?',24,'dm²','Có 6 mặt vuông bằng nhau.','6 × 2 × 2 = 24 dm².',{context:true})
+]);
+station(8,'5',[
+  choice('Hình hộp chữ nhật có bao nhiêu cạnh?',['6','8','12'],2,'Em đếm các cạnh ở đáy, mặt trên và các cạnh đứng.','4 + 4 + 4 = 12 cạnh.'),
+  truth('Hình hộp chữ nhật có ba cặp mặt đối diện bằng nhau.',true,'Em so sánh các mặt đối diện.','Hình hộp chữ nhật có ba cặp mặt đối diện bằng nhau.'),
+  number('Đáy hình hộp chữ nhật dài 8 cm, rộng 3 cm. Chu vi đáy là bao nhiêu?',22,'cm','Em tính chu vi hình chữ nhật.','2 × (8 + 3) = 22 cm.'),
+  number('Hình hộp chữ nhật dài 4 cm, rộng 3 cm, cao 2 cm. Diện tích toàn phần là bao nhiêu?',52,'cm²','Em cộng diện tích ba cặp mặt.','2 × (4 × 3 + 4 × 2 + 3 × 2) = 52 cm².'),
+  number('Hình hộp chữ nhật dài 6 cm, rộng 4 cm, cao 3 cm. Thể tích là bao nhiêu?',72,'cm³','Em nhân dài, rộng và cao.','6 × 4 × 3 = 72 cm³.'),
+  number('Một hộp dài 5 dm, rộng 2 dm, cao 3 dm. Thể tích là bao nhiêu?',30,'dm³','Em lấy diện tích đáy nhân chiều cao.','5 × 2 × 3 = 30 dm³.',{context:true})
+]);

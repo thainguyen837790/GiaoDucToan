@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Pencil,PenLine,RotateCw,ZoomIn,ZoomOut,RotateCcw,Lightbulb,Check,Stamp,Eye,Move} from 'lucide-react';
 import {shapes,measure,format,distance} from './geometry';
 import {triangleKind,snapTriangle,shapeType,roundedAngles,sideFormat,layoutLabels} from './labLayout';
-import {SolidLab} from './SolidLab';
+import {SolidLab,SolidArt} from './SolidLab';
 
 const inks=['#2F5BD3','#B47828','#278467','#925EA5','#C65D47','#397D9A','#B37E24'];
 const papers=['#E6ECFC','#F7E5BE','#DDEEE3','#ECE2F2','#F5DED5','#DDEBF0','#F7EACB'];
@@ -17,6 +17,7 @@ export function Art(){
   </svg>;
 }
 export function Mini({index}){
+  if(index===7||index===8)return <SolidArt index={index-7} thumbnail/>;
   if(index===6)return <svg viewBox="0 0 70 54"><circle cx="35" cy="27" r="21" fill="#f9e2aa" stroke="#cf9022" strokeWidth="2.5"/></svg>;
   const p=shapes[index].points,x=p.map(q=>q[0]),y=p.map(q=>q[1]);
   const minX=Math.min(...x),maxX=Math.max(...x),minY=Math.min(...y),maxY=Math.max(...y),k=Math.min(52/(maxX-minX),38/(maxY-minY));

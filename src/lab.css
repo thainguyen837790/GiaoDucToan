@@ -139,3 +139,7 @@
     animation:none!important;transition:none!important;scroll-behavior:auto!important
   }
 }
+
+.solid-drawing-board { cursor: crosshair; touch-action: none; }
+.lab-tools button:disabled { opacity: .5; cursor: not-allowed; }
+.solid-drawing-board:active { cursor: crosshair; }
