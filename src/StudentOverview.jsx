@@ -4,6 +4,7 @@ import {ArrowRight,ClipboardList,ChartNoAxesCombined,MessageSquareText,CalendarD
 import {shapes,format} from './geometry';
 import {VillageBanner} from './VillageBanner';
 import {VillageObjectArt,objectNames} from './VillageObjects';
+import {api} from './shared';
 
 const colors=['#2F5BD3','#D48331','#2E9E78','#8B65AF','#D45D53','#3985A0','#BA8A25'];
 export function GeometryMark(){
@@ -37,8 +38,17 @@ function Stamp({icon:Icon,title,earned}){
     <strong>{title}</strong><span>{earned?'Đã đạt':'Chưa đạt'}</span>
   </div>;
 }
-export function StudentOverview({profile,data,navigate}){
+export function StudentOverview({profile,data,navigate,refresh}){
   const reduced=useReducedMotion();
+  const [classCode,setClassCode]=useState(''),[joinMessage,setJoinMessage]=useState(''),[joining,setJoining]=useState(false);
+  const classes=data.classes.filter(c=>c.students.includes(profile.id));
+  async function joinClass(e){
+    e.preventDefault();setJoining(true);setJoinMessage('');
+    try{
+      const group=await api('classes/join',{code:classCode,student:profile.id});
+      await refresh();setClassCode('');setJoinMessage('Đã tham gia '+group.name+'.');
+    }catch(error){setJoinMessage(error.message)}finally{setJoining(false)}
+  }
   const assigned=data.assignments.filter(a=>a.students.includes(profile.id));
   const results=data.results.filter(r=>r.student===profile.id);
   const practice=data.practice.filter(p=>p.student===profile.id);
@@ -60,6 +70,15 @@ export function StudentOverview({profile,data,navigate}){
     <motion.div {...reveal}><VillageBanner name={profile.name}
       onContinue={()=>pending.length?openTask(pending[0].id):go('lab')}
       onShape={shape=>navigate('/app/lab?shape='+shape)}/></motion.div>
+    <section className="overview-section student-class-join">
+      <h2>Lớp học của em</h2>
+      <p>{classes.length?classes.map(c=>c.name).join(' · '):'Em chưa tham gia lớp nào.'}</p>
+      <form onSubmit={joinClass}>
+        <label>Nhập mã lớp của giáo viên<input value={classCode} onChange={e=>setClassCode(e.target.value)} placeholder="Ví dụ: LOP4A001" required maxLength={50}/></label>
+        <button disabled={joining} type="submit">Tham gia lớp</button>
+      </form>
+      {joinMessage&&<p role="status">{joinMessage}</p>}
+    </section>
     <motion.div {...reveal} transition={{duration:.3,delay:reduced?0:.05}} className="overview-work-row">
       <Section title="Việc cần làm" action={assigned.length?'Xem tất cả':null} onAction={()=>go('tasks')}>
         {ordered.length?<div className="assignment-list">{ordered.map(a=>{

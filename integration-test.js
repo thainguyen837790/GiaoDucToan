@@ -6,6 +6,11 @@ async function request(path,method='GET',body){
 }
 const student=await request('/profiles','POST',{name:'Kiểm thử '+Date.now(),role:'student'});
 const classroom=await request('/classes','POST',{name:'Lớp kiểm thử '+Date.now()});
+assert.ok(classroom.code);
+const joined=await request('/classes/join','POST',{code:classroom.code.toLowerCase(),student:student.id});
+assert.ok(joined.students.includes(student.id));
+const invalidJoin=await fetch(base+'/classes/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:'KHONGTONTAI',student:student.id})});
+assert.equal(invalidJoin.ok,false);
 await request('/members','POST',{classId:classroom.id,student:student.id});
 const payload={title:'Bài kiểm thử',topic:'Hình học',grade:'4',level:'Nhận biết',deadline:'2030-01-01',students:[student.id],
   questions:[{text:'Tam giác có mấy cạnh?',options:['3','4'],answer:0}]};

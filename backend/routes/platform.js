@@ -9,6 +9,7 @@ router.post('/classes',controller.classes);
 router.patch('/classes/:id',controller.updateClass);
 router.delete('/classes/:id',controller.deleteClass);
 router.post('/members',controller.members);
+router.post('/classes/join',controller.joinClass);
 router.delete('/members',controller.removeMember);
 router.post('/students',controller.saveStudent);
 router.delete('/students/:id',controller.deleteStudent);

@@ -8,6 +8,7 @@ export const login=handle(req=>service.findProfile(req.body));
 export const updateProfile=handle(req=>service.updateProfile(req.params.id,req.body));
 export const classes=handle(req=>service.createClass(req.body),201);
 export const members=handle(req=>service.addMember(req.body));
+export const joinClass=handle(req=>service.joinClass(req.body));
 export const assignments=handle(req=>service.saveAssignment(req.body),201);
 export const editAssignment=handle(req=>service.saveAssignment(req.body,req.params.id));
 export const removeAssignment=handle(req=>service.deleteAssignment(req.params.id));

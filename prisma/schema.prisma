@@ -8,9 +8,12 @@ datasource db {
 }
 
 model User {
-  id   String @id @default(uuid())
-  name String
-  role String
+  id        String   @id @default(uuid())
+  name      String
+  email     String?  @unique
+  password  String?
+  role      String   @default("student")
+  createdAt DateTime @default(now())
 }
 
 model Student {
@@ -22,6 +25,7 @@ model Student {
 model Class {
   id       String   @id @default(uuid())
   name     String
+  code     String   @unique @default(uuid())
   teacher  String?
   students String[] @default([])
 }

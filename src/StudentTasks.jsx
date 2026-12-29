@@ -54,10 +54,31 @@ function Scratch({strokes,onChange}){
     </svg><button onClick={()=>onChange([])}>Xóa giấy nháp</button>
   </details>;
 }
+function JoinClass({profile,refresh,classes}){
+  const [code,setCode]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+  async function join(e){
+    e.preventDefault();setBusy(true);setMessage('');
+    try{
+      const group=await api('classes/join',{code,student:profile.id});
+      await refresh();setCode('');setMessage('Đã tham gia '+group.name+'.');
+    }catch(error){setMessage(error.message)}finally{setBusy(false)}
+  }
+  return <section className="task-paper task-join">
+    <h2>Tham gia lớp học</h2>
+    {classes.length?<p>Lớp của em · {classes.map(c=>c.name).join(' · ')}</p>:
+      <p>Em hãy nhập mã lớp giáo viên cung cấp để xem bài tập và thông tin lớp.</p>}
+    <form onSubmit={join}>
+      <label>Mã lớp<input value={code} onChange={e=>setCode(e.target.value)} placeholder="Nhập mã lớp" required maxLength={50}/></label>
+      <button className="task-primary" disabled={busy} type="submit">Tham gia lớp</button>
+    </form>
+    {message&&<p role="status">{message}</p>}
+  </section>;
+}
 export function StudentTasks({profile,data,refresh,initialAssignment,onClear,navigate}){
   const [active,setActive]=useState(null),[draft,setDraft]=useState({answers:{},flags:[],strokes:[]}),[index,setIndex]=useState(0);
   const [confirm,setConfirm]=useState(false),[notebook,setNotebook]=useState(false),[review,setReview]=useState(null),[reviewIndex,setReviewIndex]=useState(0);
   const [tab,setTab]=useState('all'),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const classes=data.classes.filter(c=>c.students.includes(profile.id));
   const list=data.assignments.filter(a=>a.students.includes(profile.id));
   const result=id=>data.results.find(r=>r.assignment===id&&r.student===profile.id);
   const progress=id=>data.progress.find(r=>r.assignment===id&&r.student===profile.id);
@@ -98,6 +119,10 @@ export function StudentTasks({profile,data,refresh,initialAssignment,onClear,nav
     const wrong=a.questions.filter((item,i)=>item.type==='written'?r.manual?.[i]===false:!assignmentCorrect(item,r.answers[i]));
     setReview(wrong);setReviewIndex(0);
   }
+  if(!classes.length)return <div className="task-workbench">
+    <div className="task-heading"><h1>Bài tập của em</h1></div>
+    <JoinClass profile={profile} refresh={refresh} classes={classes}/>
+  </div>;
   if(a&&review)return <div className="task-workbench"><button className="task-outline" onClick={()=>setReview(null)}><ArrowLeft size={18}/> Về kết quả</button>
     <section className="task-paper"><h2>Luyện lại câu sai</h2>{review.length?<>
       <p>Câu {reviewIndex+1} / {review.length}</p><h3>{review[reviewIndex].text}</h3>
@@ -143,6 +168,7 @@ export function StudentTasks({profile,data,refresh,initialAssignment,onClear,nav
     </section></div>;
   const submitted=list.filter(x=>result(x.id)).sort((x,y)=>new Date(result(y.id).date)-new Date(result(x.id).date));
   return <div className="task-workbench"><div className="task-heading"><p>Hộp thư học tập</p><h1>Bài tập của em</h1><p>Nhận bài, làm bài và xem lại kết quả.</p></div>
+    <JoinClass profile={profile} refresh={refresh} classes={classes}/>
     <div className="task-tabs">{[['all','Tất cả'],['Cần làm','Cần làm'],['Đang làm','Đang làm'],['Đã nộp','Đã nộp']].map(([v,n])=><button key={v} className={tab===v?'current':''} onClick={()=>setTab(v)}>{n}</button>)}</div>
     {(!list.length||!list.some(x=>tab==='all'||status(x)===tab))?<section className="task-paper task-empty"><EmptyMail/><h2>Hộp thư trống</h2><p>Chưa có bài trong ngăn này. Em có thể sang Luyện tập.</p>
       <button className="task-primary" onClick={()=>navigate?.('/app/practice')}>Sang Luyện tập <ArrowRight size={18}/></button></section>:

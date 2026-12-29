@@ -69,7 +69,7 @@ function App(){
       <div id="view">{error&&<div className="error">{error}</div>}
         <motion.div key={location.pathname} initial={reduced?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:.2}}>
         {page==='lab'&&new URLSearchParams(location.search).has('projection')&&<div className="projection-tools"><button onClick={()=>document.documentElement.requestFullscreen?.()}>Toàn màn hình</button><button onClick={()=>navigate('/app/teacher')}>Về Khu giáo viên</button></div>}
-        <Routes><Route path="/app/home" element={data?<StudentOverview profile={profile} data={data} navigate={navigate}/>:<p>Đang tải…</p>}/>
+        <Routes><Route path="/app/home" element={data?<StudentOverview profile={profile} data={data} navigate={navigate} refresh={refresh}/>:<p>Đang tải…</p>}/>
           <Route path="/app/profile" element={<Profile profile={profile} onUpdate={setProfile} refresh={refresh}/>}/>
           <Route path="/app/lab"  element={profile.role==='teacher'&&!new URLSearchParams(location.search).has('projection')?<Navigate to="/app/teacher" replace/>:<Lab key={location.search} initialShape={Math.max(0,Math.min(6,Math.floor(Number(new URLSearchParams(location.search).get('shape'))||0)))}/>}/><Route path="/app/calc" element={profile.role==='teacher'?<Navigate to="/app/teacher" replace/>:<Calculator/>}/>
           <Route path="/app/practice" element={profile.role==='teacher'?<Navigate to="/app/teacher" replace/>:data?<Practice key={profile.id} profile={profile} data={data} refresh={refresh}/>:<p>Đang tải…</p>}/>

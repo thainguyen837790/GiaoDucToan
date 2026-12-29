@@ -1,6 +1,7 @@
 import {User,Student,Class,Assignment,Question,Submission,SubmissionArchive,LearningProgress,Practice,PracticeAttempt} from '../models/index.js';
 import {practiceBank,isCorrect} from '../../shared/practiceBank.js';
 import {assignmentCorrect} from '../../shared/assignmentAnswer.js';
+import {randomUUID} from 'node:crypto';
 export function text(value){
   if(typeof value!=='string'||!value.trim()||value.trim().length>500)throw Error('Thông tin không hợp lệ');
   return value.trim();
@@ -15,7 +16,7 @@ export async function seed(){
     {id:'admin-demo',name:'Quản trị viên',role:'admin'}
   ]);
   await Student.insertMany(users.filter(u=>u.role==='student').map(u=>({userId:u.id})));
-  await Class.create({id:'class-1',name:'Lớp 4A',teacher:'teacher-demo',students:['student-1','student-2','student-3']});
+  await Class.create({id:'class-1',name:'Lớp 4A',code:'LOP4A001',teacher:'teacher-demo',students:['student-1','student-2','student-3']});
 }
 export async function snapshot(){
   const [profiles,classes,assignments,questions,results,progress,practice,attempts,students]=await Promise.all([
@@ -43,7 +44,13 @@ export async function updateProfile(id,body){
   return user;
 }
 export async function createClass(body){
-  return Class.create({name:text(body.name),teacher:body.teacher||'teacher-demo',students:[]});
+  return Class.create({name:text(body.name),code:randomUUID().slice(0,8).toUpperCase(),teacher:body.teacher||'teacher-demo',students:[]});
+}
+export async function joinClass(body){
+  const code=text(body.code).toUpperCase();
+  const group=await Class.findOne({code}).lean();
+  if(!group)throw Error('Không tìm thấy lớp với mã này.');
+  return addMember({classId:group.id,student:body.student});
 }
 export async function addMember(body){
   if(!await User.exists({id:body.student,role:'student'}))throw Error('Không tìm thấy học sinh');

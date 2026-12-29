@@ -46,6 +46,8 @@
 .entry-demo button,.entry-page .entry-admin{min-height:36px;font-size:clamp(11px,.95vw,15px);background:transparent;border:0;color:#2447ad;padding:4px}
 .entry-page .entry-admin{align-self:flex-start}
 .entry-error{background:#fbe9df;color:#903f29;border-radius:8px;padding:10px;margin:0}
+.registration-entry-fields .entry-visibility{display:inline-flex;align-items:center;gap:6px}
+.registration-entry-fields input::placeholder{color:#68758a}
 @media(min-width:801px) and (max-height:650px){.entry-illustration{padding:clamp(22px,3.7vw,40px)}.entry-panel{padding:20px 30px}.entry-panel-inner{gap:8px}.entry-fields{gap:7px}.entry-quote{margin-top:22px}.entry-input input,.entry-password{min-height:36px}.entry-roles button,.entry-page .entry-submit{min-height:36px}.entry-demo{margin:0}}
 @media(max-width:800px){.entry-page{grid-template-columns:1fr}.entry-illustration{min-height:0;padding:22px 22px 60.42vw}.entry-quote{margin-top:18px;padding:16px 20px}.entry-quote blockquote{font-size:clamp(20px,4vw,29px)}.entry-panel{padding:28px 20px 38px}.entry-panel-inner{width:min(100%,460px)}}
 @media(prefers-reduced-motion:reduce){.entry-page *{animation:none!important;transition:none!important}}

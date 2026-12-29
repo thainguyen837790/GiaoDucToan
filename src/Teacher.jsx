@@ -36,7 +36,8 @@ function Overview({data,classId,setTab,create}){
   </div>;
 }
 export function Teacher({data,refresh,profile,navigate,tab='overview',setTab}){
-  const [classId,setClassId]=useState(data.classes[0]?.id||''),[edit,setEdit]=useState(null),[wizardKey,setWizardKey]=useState(0);
+  const [classId,setClassId]=useState(data.classes.find(c=>c.teacher===profile.id)?.id||''),[edit,setEdit]=useState(null),[wizardKey,setWizardKey]=useState(0);
+  data={...data,classes:data.classes.filter(c=>c.teacher===profile.id)};
   function create(a=null,duplicate=false){
     setEdit(a?duplicate?{...a,id:undefined,title:a.title+' (bản sao)'}:a:null);
     setWizardKey(k=>k+1);setTab('create');

@@ -190,3 +190,9 @@
   .overview-empty p{font-size:16px}
   .assignment-info strong{font-size:16px}
 }
+.student-class-join{padding:20px;margin:16px 0}
+.student-class-join form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.student-class-join label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}
+.student-class-join input,.student-class-join button{font:inherit;border:1px solid #b9c7df;border-radius:8px;padding:10px 12px;min-height:42px}
+.student-class-join input{background:white;color:#1f2a44}
+.student-class-join button{background:#2447ad;color:white;cursor:pointer}
