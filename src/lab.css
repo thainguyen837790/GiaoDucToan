@@ -143,3 +143,5 @@
 .solid-drawing-board { cursor: crosshair; touch-action: none; }
 .lab-tools button:disabled { opacity: .5; cursor: not-allowed; }
 .solid-drawing-board:active { cursor: crosshair; }
+
+.solid-labels text{font-size:12px;font-weight:700;fill:#253754;paint-order:stroke;stroke:#fffaf0;stroke-width:3px;stroke-linejoin:round}
